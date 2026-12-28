@@ -123,6 +123,7 @@ export const auth = betterAuth({
         before: async (user: any) => {
           // A provider's picture from anywhere else is left out.
           const data = user.image && !knownImage(user.image) ? { data: { image: null } } : undefined;
+          if (env.guests === false && user.isAnonymous) throw new APIError("FORBIDDEN", { message: "guests_closed" });
           if (user.isAnonymous) return data;
           if (env.signup === "closed") throw new APIError("FORBIDDEN", { message: "signup_closed" });
           if (!emailAllowed(user.email)) throw new APIError("FORBIDDEN", { message: "domain_not_allowed" });

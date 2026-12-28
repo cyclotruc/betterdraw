@@ -36,6 +36,7 @@ Every setting is an environment variable, set in `deploy/docker-compose.yml` or 
 | `SMTP_FROM` | `betterdraw <no-reply@localhost>` | Sender of login emails. |
 | `MAIL_TO_LOGS` | on | Without SMTP, login links are printed in the server output. Set `off` to refuse instead. |
 | `SIGNUP` | `open` | `closed`: only existing accounts can sign in and create canvases. Guests can still open shared canvases. |
+| `GUESTS` | `on` | `off`: accounts only. No visitor is signed in as a guest, and one with no session signs in before anything else. Set `SIGNUP=closed` too, or anyone makes an account at the door. |
 | `ALLOWED_EMAIL_DOMAINS` | any | Comma-separated domains allowed to create accounts, for example `acme.com,acme.io`. |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | none | Enables "Continue with Google". |
 | `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_NAME` | none | Enables sign-in through your company's identity provider. |
@@ -132,7 +133,8 @@ Register an application in your identity provider (Okta, Entra ID, Keycloak, Aut
 Workspace…) with the redirect URI `https://draw.example.com/api/auth/callback/oidc`, then set
 `OIDC_ISSUER` (the URL before `/.well-known/openid-configuration`), `OIDC_CLIENT_ID`,
 `OIDC_CLIENT_SECRET`, and `OIDC_NAME` (the button label, for example `Acme SSO`). Combine with
-`ALLOWED_EMAIL_DOMAINS` and `SIGNUP=closed` for a private company server.
+`ALLOWED_EMAIL_DOMAINS` and `SIGNUP=closed` for a private company server, and with `GUESTS=off` to
+turn away anyone who is not signed in.
 
 ## Postgres and S3
 
