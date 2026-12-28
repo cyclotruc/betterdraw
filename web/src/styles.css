@@ -2745,6 +2745,25 @@ ul.list small {
   inset: 0;
   background: var(--bg);
 }
+/* GUESTS=off: the whole page is the sign-in, with nothing to close. */
+.signin-gate {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.signin-gate-card {
+  width: 100%;
+  max-width: 380px;
+}
+.signin-gate-card h1 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+.signin-gate-card .join-lead {
+  margin-bottom: 20px;
+}
 
 /* ---- settings ---- */
 .dialog section.set-profile {

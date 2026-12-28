@@ -98,6 +98,7 @@ const en = {
   joinExisting: "Already have an account?",
   joinNew: "New here?",
   signInLead: "Your canvases from this browser join your account.",
+  signInClosedLead: "This server is for accounts only. Sign in to open your canvases.",
   createAccount2: "Create an account",
   signOut: "Sign out",
   exportAll: "Download all canvases",

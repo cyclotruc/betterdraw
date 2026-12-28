@@ -90,6 +90,10 @@ app.on(["GET", "POST"], "/api/auth/*", async (c) => {
   // Guests are free, but not by the thousand from one address.
   if (c.req.path === "/api/auth/sign-in/anonymous" && limited("guest-ip:" + clientIp(c), 60, 3_600_000))
     return c.json({ error: "rate_limited" }, 429);
+  // GUESTS=off: the server is for accounts only, so no guest is made here. The database hook refuses one
+  // that comes another way.
+  if (c.req.path === "/api/auth/sign-in/anonymous" && !env.guests)
+    return c.json({ error: "guests_closed" }, 403);
   // Opening a login link hands what the guest who asked for it made over to the account it signs in to (guests.ts).
   if (c.req.path === "/api/auth/magic-link/verify")
     return openLink(
@@ -180,6 +184,7 @@ app.get("/api/config", (c) =>
     google: !!env.google,
     oidc: env.oidc?.name ?? null,
     signup: env.signup,
+    guests: env.guests,
     legal: legalPages(),
     maxFileMb: env.maxFileBytes / 1048576,
     guestCanvasHours: env.guestCanvasHours,

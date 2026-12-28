@@ -34,6 +34,7 @@ export type Config = {
   google: boolean;
   oidc: string | null;
   signup: "open" | "closed";
+  guests: boolean; // false: the server admits accounts only, a visitor signs in first
   legal: string[];
   maxFileMb: number;
   guestCanvasHours: number; // how long a guest's new canvas lasts; 0: until it is deleted
@@ -57,13 +58,15 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 // Everyone has an identity, guests included: no screen stands between the visitor and the canvas.
+// Where GUESTS=off, the server makes no guest account: a visitor with no session signs in first.
 export async function ensureMe(): Promise<Me> {
   let me = await api<Me | null>("/api/me");
   if (!me) {
-    await authClient.signIn.anonymous();
+    const r = await authClient.signIn.anonymous();
+    if (r.error) throw new ApiError(r.error.status === 403 ? "guests_closed" : "generic", r.error.status ?? 0);
     me = await api<Me | null>("/api/me");
   }
-  if (!me) throw new Error("no session");
+  if (!me) throw new ApiError("no_session", 0);
   return me;
 }
 

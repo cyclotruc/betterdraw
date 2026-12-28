@@ -60,6 +60,8 @@ export const env = {
   // Set MAIL_TO_LOGS=off where nobody should ever read login links in logs.
   mailToLogs: process.env.MAIL_TO_LOGS !== "off",
   signup: str("SIGNUP", "open") as "open" | "closed",
+  // "off" keeps the app to accounts: no one signs in as a guest, and a visitor without a session signs in first.
+  guests: process.env.GUESTS !== "off",
   allowedDomains: list("ALLOWED_EMAIL_DOMAINS"),
   google:
     opt("GOOGLE_CLIENT_ID") && opt("GOOGLE_CLIENT_SECRET")
